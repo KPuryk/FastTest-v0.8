@@ -1,8 +1,4 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import PageTest from "./pages/PageTest";
@@ -15,26 +11,12 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
-    <BrowserRouter>
-
+    <HashRouter>
       <AuthProvider>
-
         <Routes>
-
-          <Route
-            path="/"
-            element={<Home />}
-          />
-
-          <Route
-            path="/test/:id"
-            element={<PageTest />}
-          />
-
-          <Route
-            path="/admin"
-            element={<Login />}
-          />
+          <Route path="/" element={<Home />} />
+          <Route path="/test/:id" element={<PageTest />} />
+          <Route path="/admin" element={<Login />} />
 
           <Route
             path="/create"
@@ -53,12 +35,9 @@ function App() {
               </ProtectedRoute>
             }
           />
-
         </Routes>
-
       </AuthProvider>
-
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
